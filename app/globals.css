@@ -6,6 +6,7 @@
   --coral: #ff7a72;
   --cyan: #66cbbd;
   --blue: #4c8fe8;
+  --font-ui: "Segoe UI", Arial, sans-serif;
 }
 
 * {
@@ -20,7 +21,7 @@ body {
 }
 
 body {
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-ui);
   background: #09172f;
 }
 
@@ -72,7 +73,10 @@ main::after {
 }
 
 main.light-theme {
+  --gold: #8b6500;
+  --muted: #4c5a70;
   color: #1d2940;
+  color-scheme: light;
   background:
     radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.7), transparent 20rem),
     linear-gradient(145deg, #f6dfb4 0%, #dfe8f3 55%, #c6dbef 100%);
@@ -81,9 +85,9 @@ main.light-theme {
 .container {
   position: relative;
   z-index: 10;
-  width: min(560px, calc(100vw - 32px));
-  min-height: 720px;
-  padding: 20px 30px 22px;
+  width: min(480px, calc(100vw - 32px));
+  min-height: 640px;
+  padding: 22px 26px 20px;
   text-align: center;
   border: 1px solid rgba(175, 204, 244, 0.16);
   border-radius: 32px;
@@ -108,14 +112,14 @@ main.light-theme .container {
 }
 
 h1 {
-  height: 66px;
+  height: 62px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
-  font-size: 3.45rem;
+  font-family: var(--font-lobster), cursive;
+  font-size: 3.4rem;
   line-height: 1;
-  letter-spacing: 8px;
+  letter-spacing: 6px;
 }
 
 .year-number {
@@ -135,15 +139,20 @@ h1 {
 }
 
 .message {
-  min-height: 38px;
+  min-height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin: 10px 0 12px;
-  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
-  font-size: 1.28rem;
+  margin: 8px 0 9px;
+  font-family: var(--font-lobster), cursive;
+  font-size: 1.3rem;
   color: #f8fbff;
+  text-wrap: balance;
+}
+
+.message span {
+  min-width: 0;
 }
 
 .message i {
@@ -161,7 +170,7 @@ main.light-theme .timezone {
 
 .digital-clock {
   width: 100%;
-  min-height: 154px;
+  min-height: 132px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -174,7 +183,7 @@ main.light-theme .timezone {
     inset 0 0 30px rgba(92, 145, 210, 0.08),
     0 12px 28px rgba(3, 13, 31, 0.12);
   color: var(--gold);
-  font-family: "Courier New", monospace;
+  font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
   font-size: 2.45rem;
   font-weight: 800;
   letter-spacing: 6px;
@@ -190,7 +199,6 @@ main.light-theme .digital-clock {
 .clock-label {
   margin-top: 11px;
   color: #fff;
-  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
   font-size: 0.88rem;
   letter-spacing: 3px;
   text-shadow: none;
@@ -200,7 +208,6 @@ main.light-theme .digital-clock {
   display: block;
   margin-top: 8px;
   color: #f4f7fc;
-  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
   font-size: 0.82rem;
   letter-spacing: 0;
   text-shadow: none;
@@ -210,7 +217,6 @@ main.light-theme .digital-clock {
   display: block;
   margin-top: 5px;
   color: var(--muted);
-  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0;
   text-shadow: none;
@@ -219,9 +225,9 @@ main.light-theme .digital-clock {
 .countdown {
   width: 340px;
   max-width: 82%;
-  min-height: 154px;
-  margin: 12px auto 8px;
-  padding: 12px 20px;
+  min-height: 136px;
+  margin: 8px auto 6px;
+  padding: 8px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
@@ -239,13 +245,13 @@ main.light-theme .countdown {
   display: grid;
   grid-template-columns: 82px 1fr;
   align-items: baseline;
-  height: 28px;
+  height: 25px;
 }
 
 .countdown-number {
   color: var(--gold);
-  font-family: "Courier New", monospace;
-  font-size: 1.8rem;
+  font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+  font-size: 1.6rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 4px;
@@ -268,24 +274,24 @@ main.light-theme .countdown-label {
 .finished {
   display: grid;
   place-items: center;
-  min-height: 130px;
+  min-height: 112px;
   color: var(--gold);
   font-size: 1.7rem;
   font-weight: 800;
 }
 
 .social-icons {
-  height: 44px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin: 7px 0 4px;
+  margin: 5px 0 3px;
 }
 
 .social-icons button {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -302,6 +308,11 @@ main.light-theme .countdown-label {
   outline: none;
 }
 
+.social-icons button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 .social-icons i {
   font-size: 1.42rem;
 }
@@ -314,37 +325,38 @@ main.light-theme .countdown-label {
 .controls {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 6px;
 }
 
 .personal-message {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .extra-controls {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 button {
   min-height: 42px;
-  padding: 10px 16px;
+  padding: 8px 12px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #478be5 0%, #3475cc 100%);
+  background: linear-gradient(180deg, #4c8fe8 0%, #3475cc 100%);
   box-shadow:
     0 8px 18px rgba(4, 27, 64, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
   color: #fff;
   cursor: pointer;
-  font-size: 0.78rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.2;
   transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -380,8 +392,8 @@ input:focus-visible {
 
 .signature {
   min-width: 220px;
-  margin: 12px auto 0;
-  padding: 8px 16px;
+  margin: 8px auto 0;
+  padding: 6px 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -390,7 +402,18 @@ input:focus-visible {
   border-radius: 999px;
   background: rgba(4, 20, 46, 0.18);
   color: #dce8f7;
+  font-family: var(--font-lobster), cursive;
   font-size: 0.76rem;
+}
+
+.share-status {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+main.light-theme .share-status {
+  color: #45536a;
 }
 
 .signature .heart {
@@ -469,7 +492,7 @@ main.light-theme .signature {
 
   .container {
     width: 100%;
-    min-height: calc(100svh - 16px);
+    min-height: auto;
     padding: 12px 14px 14px;
     border-radius: 24px;
   }
@@ -486,7 +509,7 @@ main.light-theme .signature {
   }
 
   .digital-clock {
-    min-height: 132px;
+    min-height: 120px;
     font-size: 1.75rem;
     letter-spacing: 4px;
   }
@@ -506,7 +529,7 @@ main.light-theme .signature {
   .countdown {
     width: 260px;
     max-width: 82%;
-    min-height: 140px;
+    min-height: 128px;
   }
 
   .countdown-number {
@@ -524,7 +547,7 @@ main.light-theme .signature {
   .controls button,
   .extra-controls button,
   .personal-message button {
-    min-height: 40px;
+    min-height: 42px;
     padding: 8px 7px;
     font-size: 0.68rem;
   }

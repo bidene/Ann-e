@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const COLORS = ["#ff0000", "#00ff00", "#0000ff", "#ffff00", "#ff00ff", "#00ffff", "#ff9900"];
-const CONFETTI_COLORS = [...COLORS, "#ffffff"];
+const COLORS = ["#ff7a72", "#ffd76a", "#66cbbd", "#4c8fe8", "#ffffff"];
+const CONFETTI_COLORS = [...COLORS];
 const BALLOON_COLORS = ["#ff6b6b", "#4ecdc4", "#ffd166", "#06d6a0", "#ff8e8e", "#118ab2", "#ef476f"];
 
 export default function Home() {
@@ -14,6 +14,7 @@ export default function Home() {
   const [messageName, setMessageName] = useState("");
   const [lightTheme, setLightTheme] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
+  const [shareStatus, setShareStatus] = useState("");
   const [clock, setClock] = useState("00:00:00");
   const [currentDate, setCurrentDate] = useState("Date actuelle");
   const [timezone, setTimezone] = useState("Fuseau horaire");
@@ -66,9 +67,9 @@ export default function Home() {
   };
 
   useEffect(() => {
-    addFireworks(15);
-    addConfetti(50);
-    addBalloons(8);
+    addFireworks(8);
+    addConfetti(28);
+    addBalloons(5);
 
     for (let i = 1; i < 15; i += 1) {
       window.setTimeout(() => addFireworks(1), i * 300);
@@ -124,11 +125,11 @@ export default function Home() {
     const countdownTimer = window.setInterval(updateCountdown, 1000);
     const clockTimer = window.setInterval(updateClock, 1000);
     const fireworkTimer = window.setInterval(() => {
-      if (Math.random() > 0.7) addFireworks();
-    }, 800);
+      if (Math.random() > 0.75) addFireworks();
+    }, 1000);
     const confettiTimer = window.setInterval(() => {
       if (Math.random() > 0.8) addConfetti();
-    }, 300);
+    }, 700);
 
     return () => {
       window.clearInterval(countdownTimer);
@@ -197,15 +198,47 @@ export default function Home() {
     };
 
     if (navigator.share) {
-      await navigator.share(shareData);
-    } else {
-      await navigator.clipboard.writeText(window.location.href);
-      window.alert("Lien copié !");
+      try {
+        await navigator.share(shareData);
+        setShareStatus("");
+      } catch (error) {
+        if (!(error instanceof DOMException)) throw error;
+        if (error.name !== "AbortError") {
+          setShareStatus("Le partage n’a pas abouti. Réessayez.");
+        }
+      }
+      return;
+    }
+
+    if (!navigator.clipboard?.writeText) {
+      setShareStatus("Le partage n’est pas disponible dans ce navigateur.");
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      setShareStatus("Lien copié. Vous pouvez le partager !");
+    } catch (error) {
+      if (!(error instanceof DOMException)) throw error;
+      setShareStatus("Impossible de copier le lien dans ce navigateur.");
     }
   };
 
   const shareOn = (platform) => {
-    window.alert(`Partager les vœux de Nouvel An ${celebrationYear} sur ${platform.charAt(0).toUpperCase() + platform.slice(1)}!`);
+    if (platform === "instagram") {
+      void sharePage();
+      return;
+    }
+
+    const url = encodeURIComponent(window.location.href);
+    const text = encodeURIComponent(`Heureuse année ${celebrationYear} ! Mes meilleurs vœux.`);
+    const shareUrls = {
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+      twitter: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+      whatsapp: `https://wa.me/?text=${text}%20${url}`,
+    };
+
+    window.open(shareUrls[platform], "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -269,8 +302,10 @@ export default function Home() {
 
         <div className="message">
           <i className="fas fa-star"></i>{" "}
-          {countdownFinished ? "Bonne année" : "Heureuse Année"} {celebrationYear}
-          {messageName ? `, ${messageName}` : ""} !{" "}
+          <span>
+            {countdownFinished ? "Bonne année" : "Heureuse Année"} {celebrationYear}
+            {messageName ? `, ${messageName}` : ""} !
+          </span>{" "}
           <i className="fas fa-star"></i>
         </div>
 
@@ -319,6 +354,7 @@ export default function Home() {
             </button>
           ))}
         </div>
+        {shareStatus && <p className="share-status" role="status">{shareStatus}</p>}
 
         <div className="controls">
           <button type="button" onClick={() => addFireworks(20)}>
@@ -343,11 +379,15 @@ export default function Home() {
         </div>
 
         <div className="extra-controls">
-          <button type="button" onClick={() => setLightTheme((current) => !current)}>
+          <button
+            type="button"
+            aria-pressed={lightTheme}
+            onClick={() => setLightTheme((current) => !current)}
+          >
             <i className={lightTheme ? "fas fa-moon" : "fas fa-sun"}></i>{" "}
             {lightTheme ? "Thème sombre" : "Thème clair"}
           </button>
-          <button type="button" onClick={toggleMusic}>
+          <button type="button" aria-pressed={musicPlaying} onClick={toggleMusic}>
             <i className={musicPlaying ? "fas fa-volume-mute" : "fas fa-music"}></i>{" "}
             {musicPlaying ? "Couper la musique" : "Activer la musique"}
           </button>
